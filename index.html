@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadim Ben Hassen — Ingénieur Robotique & IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F3F4;
+  --panel:#FFFFFF;
+  --ink:#181C20;
+  --line:#D7DCDF;
+  --mono:#5B6670;
+  --accent:#E8481C;
+  --steel:#2E5C7A;
+  --grid:rgba(24,28,32,.055);
+  --radius:2px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;
+  color:var(--mono);text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:28px;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+.eyebrow b{color:var(--accent);font-weight:500}
+h2{
+  font-family:'Saira Condensed',sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:clamp(30px,4.5vw,44px);letter-spacing:.01em;line-height:1.05;margin-bottom:32px;
+}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;background:rgba(241,243,244,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+.nav-name{font-family:'Saira Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:18px;letter-spacing:.03em}
+.nav-name span{color:var(--accent)}
+.nav-links{margin-left:auto;display:flex;gap:18px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.nav-links a{text-decoration:none;color:var(--mono);padding:4px 0;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--ink);border-color:var(--accent)}
+@media(max-width:720px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+header{
+  border-top:none;padding:56px 0 64px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.hero-top{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between;margin-bottom:40px}
+h1{
+  font-family:'Saira Condensed',sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:clamp(48px,9vw,96px);line-height:.95;letter-spacing:.005em;
+}
+h1 .accent{color:var(--accent)}
+.hero-sub{max-width:420px}
+.hero-sub p{color:var(--mono);font-size:15px;margin-top:12px}
+.tagline{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink);display:inline-block;border:1px solid var(--ink);padding:6px 12px;margin-bottom:16px;background:var(--panel);
+}
+.tagline i{font-style:normal;color:var(--accent)}
+.contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;text-decoration:none;
+  border:1px solid var(--line);background:var(--panel);padding:7px 13px;border-radius:var(--radius);
+  color:var(--ink);transition:border-color .15s,transform .15s;
+}
+.chip:hover{border-color:var(--accent)}
+.chip.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.primary:hover{background:var(--accent);border-color:var(--accent)}
+
+/* ---------- instrument panels (demos) ---------- */
+.instrument{
+  background:var(--panel);border:1px solid var(--ink);border-radius:var(--radius);
+  position:relative;
+}
+.instrument-head{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  padding:10px 14px;border-bottom:1px solid var(--line);
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mono);
+}
+.instrument-head .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 2s infinite;flex:none}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.instrument-head .spacer{flex:1}
+.instrument-body{position:relative}
+canvas{display:block;width:100%;height:auto}
+.hint{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mono);
+  padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+}
+.hint .key{color:var(--accent)}
+button.ctl{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--ink);color:#fff;border:1px solid var(--ink);padding:7px 14px;border-radius:var(--radius);cursor:pointer;
+  transition:background .15s;
+}
+button.ctl:hover{background:var(--accent);border-color:var(--accent)}
+button.ctl.ghost{background:transparent;color:var(--ink)}
+button.ctl.ghost:hover{color:var(--accent)}
+.readout{
+  position:absolute;top:10px;right:10px;background:rgba(24,28,32,.88);color:#D9E2E8;
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.7;
+  padding:10px 12px;border-radius:var(--radius);pointer-events:none;min-width:190px;
+}
+.readout .state{color:#FF8A5C}
+.readout .val{color:#8FD3C7}
+@media(max-width:560px){.readout{font-size:10px;min-width:150px;padding:7px 9px}}
+
+/* ---------- barre de commande cocktails ---------- */
+.order-bar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  padding:12px 14px;border-bottom:1px solid var(--line);background:var(--paper);
+}
+.order-label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--mono);text-transform:uppercase}
+button.cocktail{
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.03em;
+  background:var(--panel);border:1px solid var(--ink);color:var(--ink);
+  padding:8px 14px;border-radius:var(--radius);cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;transition:all .15s;
+}
+button.cocktail:hover:not(:disabled){background:var(--ink);color:#fff}
+button.cocktail:disabled{opacity:.4;cursor:not-allowed}
+button.cocktail .dots{display:inline-flex;gap:3px}
+button.cocktail .d{width:9px;height:9px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+
+/* ---------- skills ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.skill-cell{background:var(--panel);padding:22px}
+.skill-cell h3{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;font-weight:500;
+}
+.skill-cell ul{list-style:none}
+.skill-cell li{padding:5px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.skill-cell li:last-child{border-bottom:none}
+.skill-cell li span{color:var(--mono);font-size:13px}
+
+/* ---------- experience ---------- */
+.xp{border-left:2px solid var(--ink);margin-left:6px}
+.xp-item{position:relative;padding:0 0 40px 32px}
+.xp-item:last-child{padding-bottom:0}
+.xp-item::before{
+  content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--paper);
+  border:2px solid var(--ink);border-radius:50%;
+}
+.xp-item.current::before{background:var(--accent);border-color:var(--accent)}
+.xp-date{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mono);letter-spacing:.06em}
+.xp-item h3{font-family:'Saira Condensed',sans-serif;font-size:24px;font-weight:600;text-transform:uppercase;margin:4px 0 2px}
+.xp-org{font-size:14px;color:var(--steel);font-weight:600;margin-bottom:10px}
+.xp-item ul{list-style:none}
+.xp-item li{padding:4px 0 4px 18px;position:relative;font-size:15px}
+.xp-item li::before{content:"→";position:absolute;left:0;color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:13px}
+.xp-item li b{font-weight:600}
+
+/* ---------- projects ---------- */
+.proj{display:flex;flex-direction:column;gap:28px}
+.proj-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.proj-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding:20px 22px 6px;
+}
+.proj-head h3{font-family:'Saira Condensed',sans-serif;font-size:26px;font-weight:600;text-transform:uppercase}
+.proj-tags{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;border:1px solid var(--line);padding:3px 8px;color:var(--mono);text-transform:uppercase}
+.proj-card>p{padding:0 22px 18px;color:var(--mono);font-size:15px;max-width:760px}
+.proj-card .instrument{border-left:none;border-right:none;border-bottom:none;border-radius:0}
+
+/* ---------- mini-site (maquette navigateur) ---------- */
+.browser{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.browser-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#EDEFF1;border-bottom:1px solid var(--line)}
+.browser-bar .b-dots{display:flex;gap:5px}
+.browser-bar .b-dots i{width:10px;height:10px;border-radius:50%;display:block}
+.browser-bar .b-dots i:nth-child(1){background:#F26D5F}
+.browser-bar .b-dots i:nth-child(2){background:#F2BE4F}
+.browser-bar .b-dots i:nth-child(3){background:#5FC26D}
+.browser-bar .b-url{flex:1;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser-bar .b-url b{color:#085547;font-weight:500}
+.mini{--vert:#3B9170;--vert2:#085547;font-size:13px;min-height:340px}
+.mini-nav{display:flex;align-items:center;gap:4px;padding:10px 16px;border-bottom:1px solid #E3E8E5;flex-wrap:wrap}
+.mini-logo{font-weight:700;color:var(--vert2);margin-right:auto;font-size:13.5px}
+.mini-logo span{color:var(--vert)}
+.mini-nav button{
+  font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;background:none;border:none;
+  padding:6px 10px;border-radius:16px;cursor:pointer;color:#3d4a44;
+}
+.mini-nav button:hover{background:#EBF4F0}
+.mini-nav button.on{background:var(--vert2);color:#fff}
+.mini-page{padding:18px 20px 22px;display:none}
+.mini-page.on{display:block;animation:minifade .25s ease}
+@keyframes minifade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.mini h4{font-family:'Saira Condensed',sans-serif;font-size:21px;text-transform:none;color:var(--vert2);line-height:1.15;margin-bottom:4px;font-weight:600}
+.mini .m-sub{color:#5c6a63;font-size:12.5px;margin-bottom:14px}
+.mini .m-cta{display:inline-block;background:var(--vert);color:#fff;border-radius:20px;padding:7px 16px;font-size:12.5px;font-weight:600;margin-top:8px}
+.m-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.m-cards{grid-template-columns:1fr}}
+.m-card{border:1px solid #E3E8E5;border-radius:10px;padding:13px 14px;background:#F7FAF8}
+.m-card b{color:var(--vert2);display:block;margin-bottom:4px;font-size:12.5px}
+.m-card p{font-size:11.5px;color:#5c6a63;line-height:1.5}
+.m-rating{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:#3d4a44}
+.m-rating .stars{color:#F2BE4F;letter-spacing:2px}
+.m-chips{display:flex;flex-wrap:wrap;gap:7px}
+.m-chip{border:1px solid #CFE0D8;background:#F2F8F5;color:var(--vert2);border-radius:16px;padding:5px 11px;font-size:11.5px}
+.m-form label{display:block;font-size:11.5px;color:#5c6a63;margin:9px 0 3px}
+.m-form .f{border:1px solid #D8E2DC;border-radius:7px;padding:7px 10px;font-size:12px;color:#3d4a44;background:#fff;max-width:320px}
+
+/* ---------- formation ---------- */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.edu-card{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:var(--radius)}
+.edu-card .xp-date{display:block;margin-bottom:6px}
+.edu-card h3{font-family:'Saira Condensed',sans-serif;font-size:22px;font-weight:600;text-transform:uppercase;line-height:1.1}
+.edu-card .xp-org{margin:2px 0 10px}
+.edu-card p{font-size:14.5px;color:var(--mono)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--ink);padding:56px 0;text-align:center}
+footer h2{margin-bottom:10px}
+footer p{color:var(--mono);margin-bottom:24px}
+.foot-meta{margin-top:40px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .instrument-head .dot{animation:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-name">N<span>.</span>BEN&nbsp;HASSEN</div>
+    <div class="nav-links">
+      <a href="#expertise">Expertise</a>
+      <a href="#experience">Expérience</a>
+      <a href="#projets">Projets</a>
+      <a href="#formation">Formation</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="tagline">Disponible CDI <i>·</i> Septembre 2026</div>
+        <h1>Nadim<br>Ben&nbsp;Hassen<span class="accent">.</span></h1>
+      </div>
+      <div class="hero-sub">
+        <p><strong style="color:var(--ink)">Ingénieur en Sciences du Numérique</strong> — spécialisation robotique (CPE Lyon). Robotique, systèmes embarqués, vision par ordinateur et IA. À la recherche d'une première expérience en CDI en robotique, électronique ou développement logiciel.</p>
+        <div class="contact-row">
+          <a class="chip primary" href="mailto:nadim.ben-hassen@cpe.fr">nadim.ben-hassen@cpe.fr</a>
+          <a class="chip" href="tel:+33670192121">+33 6 70 19 21 21</a>
+          <a class="chip" href="https://www.linkedin.com/in/nadim-ben-hassen" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <span class="chip">Champ-sur-Drac, FR</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= SIGNATURE : bar robotisé xArm 7 ========= -->
+    <div class="instrument" id="arm-instrument">
+      <div class="instrument-head">
+        <span class="dot"></span>
+        <span>SIM/01 — Bar robotisé · xArm 7 · perception YOLOv8 → planification → manipulation</span>
+        <span class="spacer"></span>
+        <button class="ctl ghost" id="arm-auto">Mode auto</button>
+      </div>
+      <div class="order-bar" id="orderBar">
+        <span class="order-label">Commander&nbsp;:</span>
+        <!-- boutons cocktails générés en JS -->
+      </div>
+      <div class="instrument-body">
+        <canvas id="armCanvas" width="1040" height="500"></canvas>
+        <div class="readout" id="armReadout"></div>
+      </div>
+      <div class="hint">
+        <span><span class="key">▸ Commandez un cocktail</span> : la vision détecte les bouteilles, puis le bras saisit et verse chaque ingrédient (cinématique inverse temps réel). Vous pouvez aussi cliquer directement sur une bouteille.</span>
+        <span class="spacer" style="flex:1"></span>
+        <span id="armStatus" style="color:var(--ink)">Système prêt.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========= EXPERTISE ========= -->
+<section id="expertise">
+  <div class="wrap">
+    <div class="eyebrow"><b>SEC/01</b> Expertise technique</div>
+    <h2>Ce que je maîtrise</h2>
+    <div class="skill-grid">
+      <div class="skill-cell">
+        <h3>Robotique</h3>
+        <ul>
+          <li>ROS 1 / ROS 2</li>
+          <li>Asservissement visuel <span>(visual servoing)</span></li>
+          <li>Mécatronique</li>
+          <li>Manipulation <span>(xArm 7)</span></li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <h3>Numérique</h3>
+        <ul>
+          <li>Électronique</li>
+          <li>Automatique</li>
+          <li>Systèmes embarqués</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <h3>Vision & IA</h3>
+        <ul>
+          <li>Réseaux de neurones <span>· IA supervisée</span></li>
+          <li>OpenCV · Roboflow</li>
+          <li>YOLOv8 <span>(détection d'objets)</span></li>
+          <li>Pandas <span>(data mining)</span></li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <h3>Programmation & DevOps</h3>
+        <ul>
+          <li>Python · C++</li>
+          <li>Vue.js · Node.js · SQL</li>
+          <li>Git · Docker · Linux</li>
+          <li>Node-RED</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= EXPERIENCE ========= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow"><b>SEC/02</b> Expérience professionnelle</div>
+    <h2>Parcours</h2>
+    <div class="xp">
+      <div class="xp-item current">
+        <span class="xp-date">02.2026 — 07.2026 · Grenoble, France</span>
+        <h3>Projet de fin d'études — Ingénieur Robotique & IA</h3>
+        <div class="xp-org">Extremis Robotics</div>
+        <ul>
+          <li><b>IA supervisée :</b> conception d'un réseau de neurones pour l'initialisation du recalage d'images médicales, garantissant une pose de départ robuste.</li>
+          <li><b>Optimisation algorithmique :</b> recalage fin via une méthode de comparaison basée sur l'intensité et le gradient.</li>
+          <li><b>Validation :</b> évaluation de la précision du recalage sur des radiographies réelles.</li>
+        </ul>
+      </div>
+      <div class="xp-item">
+        <span class="xp-date">08.2025 — 08.2026 · Remote</span>
+        <h3>Développeur Logiciel & Mentorat (Freelance)</h3>
+        <div class="xp-org">Crelux GmbH</div>
+        <ul>
+          <li><b>Système de facturation :</b> conception intégrale et déploiement du nouveau système de facturation de l'entreprise (fiabilisation des données).</li>
+          <li><b>Transmission de compétences :</b> encadrement technique des nouveaux stagiaires, revues de code et application des standards de qualité.</li>
+        </ul>
+      </div>
+      <div class="xp-item">
+        <span class="xp-date">08.2024 — 07.2025 · Munich, Allemagne</span>
+        <h3>Stagiaire Développeur Logiciel</h3>
+        <div class="xp-org">Crelux GmbH</div>
+        <ul>
+          <li><b>Outils scientifiques :</b> développement de pages web complexes sous Vue.js pour le suivi des expériences de création de médicaments.</li>
+          <li><b>Data management :</b> gestion et maintenance d'une base de données SQL pour l'organisation des flux de laboratoire.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= PROJETS ========= -->
+<section id="projets">
+  <div class="wrap">
+    <div class="eyebrow"><b>SEC/03</b> Projets — démos interactives</div>
+    <h2>Voir plutôt que lire</h2>
+
+    <div class="proj">
+
+      <!-- Bras barman -->
+      <div class="proj-card">
+        <div class="proj-head">
+          <h3>Bar robotisé — xArm 7 + YOLOv8</h3>
+          <div class="proj-tags"><span class="tag">ROS 2</span><span class="tag">Python</span><span class="tag">YOLOv8</span><span class="tag">Visual servoing</span></div>
+        </div>
+        <p>Projet académique CPE Lyon : automatisation complète du service de boissons avec un bras manipulateur xArm 7 (7 axes). Pipeline : détection des bouteilles en temps réel (YOLOv8, dataset annoté sous Roboflow), asservissement visuel pour la saisie, planification de trajectoire sous ROS 2. La simulation en haut de page reproduit ce pipeline : <b style="color:var(--ink)">commande → perception → planification → manipulation</b>. <a href="#arm-instrument" style="color:var(--accent);font-weight:600">▲ Commander un cocktail</a>.</p>
+      </div>
+
+      <!-- Site clinique -->
+      <div class="proj-card">
+        <div class="proj-head">
+          <h3>Site web — Clinique Visage & Silhouette</h3>
+          <div class="proj-tags"><span class="tag">WordPress</span><span class="tag">Thème sur mesure</span><span class="tag">SEO local</span><span class="tag">Web design</span></div>
+        </div>
+        <p>Réalisation du site vitrine d'un centre de médecine esthétique implanté sur deux sites (Grenoble‑Seyssinet et Voiron) : WordPress avec thème développé sur mesure, prise de rendez-vous en ligne, intégration des avis Google (4,8/5 · 220+ avis), référencement local. Maquette interactive ci-dessous — naviguez entre les pages, ou <a href="https://www.medecine-esthetique-grenoble.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">visitez le site en ligne ↗</a>.</p>
+        <div class="instrument">
+          <div class="instrument-head">
+            <span class="dot"></span>
+            <span>WEB/01 — maquette interactive du site en production</span>
+            <span class="spacer"></span>
+            <a class="ctl" style="text-decoration:none" href="https://www.medecine-esthetique-grenoble.com" target="_blank" rel="noopener">Ouvrir le vrai site ↗</a>
+          </div>
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="b-dots"><i></i><i></i><i></i></div>
+              <div class="b-url">🔒 <b>medecine-esthetique-grenoble.com</b><span id="miniUrl"></span></div>
+            </div>
+            <div class="mini" id="miniSite">
+              <div class="mini-nav">
+                <span class="mini-logo">CVS <span>· Clinique Visage & Silhouette</span></span>
+                <button data-page="accueil" class="on">Accueil</button>
+                <button data-page="traitements">Nos traitements</button>
+                <button data-page="centres">Nos centres</button>
+                <button data-page="rdv">Rendez-vous</button>
+              </div>
+              <div class="mini-page on" data-page="accueil">
+                <h4>Votre Centre Esthétique à Grenoble et Voiron</h4>
+                <div class="m-sub">Médecine esthétique et centre laser — visage &amp; silhouette. Trois médecins spécialisés vous accueillent du lundi au samedi.</div>
+                <div class="m-cards">
+                  <div class="m-card"><b>Sécurité &amp; suivi médical</b><p>Bilan médical avant chaque procédure, actes réalisés sous supervision de médecins qualifiés.</p></div>
+                  <div class="m-card"><b>Résultat naturel</b><p>Analyse de la morphologie, objectifs réalistes et approche progressive, séance après séance.</p></div>
+                </div>
+                <div class="m-rating"><span class="stars">★★★★★</span> <b>4,8 / 5</b> · 220+ avis Google</div>
+                <span class="m-cta">Prendre un rendez-vous</span>
+              </div>
+              <div class="mini-page" data-page="traitements">
+                <h4>Nos traitements</h4>
+                <div class="m-sub">Chaque protocole est proposé après un bilan médical et un devis détaillé.</div>
+                <div class="m-chips">
+                  <span class="m-chip">Épilation laser définitive</span><span class="m-chip">Acide hyaluronique</span>
+                  <span class="m-chip">Peeling</span><span class="m-chip">Microneedling</span>
+                  <span class="m-chip">Cryolipolyse</span><span class="m-chip">Fils tenseurs</span>
+                  <span class="m-chip">Laser vasculaire</span><span class="m-chip">Détatouage</span>
+                  <span class="m-chip">Greffe de cheveux</span><span class="m-chip">Radiofréquence</span>
+                  <span class="m-chip">Tesla Former</span><span class="m-chip">Nutrition</span>
+                </div>
+              </div>
+              <div class="mini-page" data-page="centres">
+                <h4>Nos centres</h4>
+                <div class="m-sub">Deux implantations en Isère, mêmes équipes, mêmes standards.</div>
+                <div class="m-cards">
+                  <div class="m-card"><b>Grenoble — Seyssinet</b><p>19, rue Lamartine · 38170 Seyssinet-Pariset<br>Lun–ven 9h–19h · Sam 9h–12h<br>Tram C, arrêt Hôtel de Ville</p></div>
+                  <div class="m-card"><b>Voiron</b><p>13 D avenue Jacques Chirac · 38500 Voiron<br>Lun–ven 9h–19h · Sam 9h–12h<br>Stationnement gratuit à proximité</p></div>
+                </div>
+              </div>
+              <div class="mini-page" data-page="rdv">
+                <h4>Prise de rendez-vous en ligne</h4>
+                <div class="m-sub">Formulaire illustratif — la réservation réelle se fait sur le site en production.</div>
+                <div class="m-form">
+                  <label>Centre</label><div class="f">Grenoble — Seyssinet ▾</div>
+                  <label>Motif</label><div class="f">Consultation esthétique ▾</div>
+                  <label>Créneau</label><div class="f">Mardi 10:30 ▾</div>
+                  <span class="m-cta">Confirmer le rendez-vous</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hint"><span><span class="key">▸ Cliquez sur les onglets</span> de la maquette pour parcourir les pages principales du site.</span></div>
+        </div>
+      </div>
+
+      <!-- Recalage -->
+      <div class="proj-card">
+        <div class="proj-head">
+          <h3>Recalage 3D/2D par apprentissage profond</h3>
+          <div class="proj-tags"><span class="tag">Deep Learning</span><span class="tag">Recalage 3D/2D</span><span class="tag">DRR</span><span class="tag">PyTorch</span></div>
+        </div>
+        <p>Projet de fin d'études chez Extremis Robotics — chirurgie de la cheville assistée par robotique. Objectif : initialiser automatiquement le recalage 3D/2D entre le scanner préopératoire (CT) et les radiographies peropératoires (C-arm). Un réseau de neurones, entraîné uniquement sur des radiographies synthétiques (DRR) générées depuis le volume du patient, prédit la pose du C-arm en quelques millisecondes ; un raffinement itératif guidé par une métrique de similarité d'images (NCC) affine ensuite l'alignement jusqu'à la zone de convergence du recalage local. La démo reproduit ce pipeline en 2D : perturbez la pose, puis observez l'inférence réseau et la descente de l'erreur.</p>
+        <div class="instrument">
+          <div class="instrument-head">
+            <span class="dot"></span>
+            <span>SIM/02 — Recalage 3D/2D · init. réseau (deep learning) + raffinement itératif (NCC)</span>
+            <span class="spacer"></span>
+            <button class="ctl ghost" id="regReset">Perturber</button>
+            <button class="ctl" id="regBtn">Lancer le recalage</button>
+          </div>
+          <div class="instrument-body">
+            <canvas id="regCanvas" width="1040" height="400"></canvas>
+            <div class="readout" id="regReadout"></div>
+          </div>
+          <div class="hint"><span><span class="key">gris</span> = radiographie peropératoire (billes de la mire incluses) · <span class="key" style="color:var(--accent)">orange</span> = DRR projetée depuis la pose estimée · <span class="key">pointillés</span> = zone de convergence du recalage local (50 mm / 15°).</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========= FORMATION ========= -->
+<section id="formation">
+  <div class="wrap">
+    <div class="eyebrow"><b>SEC/04</b> Formation</div>
+    <h2>Formation</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="xp-date">2023 — 2026</span>
+        <h3>Diplôme d'ingénieur en Sciences du Numérique</h3>
+        <div class="xp-org">CPE Lyon</div>
+        <p>Spécialisation Robotique. Diplôme prévu en septembre 2026.</p>
+      </div>
+      <div class="edu-card">
+        <span class="xp-date">2022 — 2023</span>
+        <h3>Bachelor en Sciences Numériques</h3>
+        <div class="xp-org">CPE Lyon</div>
+        <p>Fondamentaux en électronique, télécommunications, développement logiciel et imagerie numérique.</p>
+      </div>
+      <div class="edu-card">
+        <span class="xp-date">2020 — 2022</span>
+        <h3>Classe préparatoire (CPGE)</h3>
+        <div class="xp-org">Lycée Les Chartreux, Lyon</div>
+        <p>Programme intensif en mathématiques, physique et sciences industrielles.</p>
+      </div>
+    </div>
+    <div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap">
+      <span class="chip">Français — natif</span>
+      <span class="chip">Anglais — B2</span>
+      <span class="chip">Italien — B1</span>
+      <span class="chip">Natation (compétition)</span>
+      <span class="chip">Moto (permis A)</span>
+      <span class="chip">Football</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CONTACT ========= -->
+<footer id="contact">
+  <div class="wrap">
+    <h2>Travaillons ensemble</h2>
+    <p>Disponible en CDI à partir de septembre 2026 — robotique · électronique · développement logiciel.</p>
+    <div class="contact-row" style="justify-content:center">
+      <a class="chip primary" href="mailto:nadim.ben-hassen@cpe.fr">M'écrire un e-mail</a>
+      <a class="chip" href="tel:+33670192121">+33 6 70 19 21 21</a>
+      <a class="chip" href="https://www.linkedin.com/in/nadim-ben-hassen" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="foot-meta">Nadim Ben Hassen · CV interactif · Les simulations de cette page sont codées à la main en JavaScript (canvas)</div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============================================================
+   SIM/01 — Bar robotisé
+   Pipeline : commande → perception (YOLO) → planification →
+   manipulation (IK CCD + machine à états)
+   Disposition : verre à gauche · bras · bouteilles à droite
+============================================================ */
+(function(){
+  const cv = document.getElementById('armCanvas');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const tableY = H - 58;
+
+  /* ---------- scène ---------- */
+  const glass = {x:120, y:tableY, w:48, h:72, layers:[], straw:false};
+  const base  = {x:330, y:tableY};
+  const L = [270, 230, 120];                 // longueurs des 3 segments
+  const SHOULDER = {x:base.x, y:tableY-44};  // sommet du socle
+  const HOME = [-1.95, 1.25, 0.62];
+  const GRAB = 10;                           // profondeur de prise sur le goulot
+
+  const bottles = [
+    {id:'curacao',   label:'CURAÇAO',   color:'#2563EB', x:450, home:450, h:112, held:false, y:tableY},
+    {id:'citron',    label:'CITRON',    color:'#65A30D', x:545, home:545, h:92,  held:false, y:tableY},
+    {id:'orange',    label:'ORANGE',    color:'#EA8C1F', x:640, home:640, h:102, held:false, y:tableY},
+    {id:'grenadine', label:'GRENADINE', color:'#C0273A', x:735, home:735, h:118, held:false, y:tableY},
+  ];
+  const byId = id => bottles.find(b=>b.id===id);
+
+  const cocktails = [
+    {name:'Lagon Bleu', ing:['curacao','citron']},
+    {name:'Sunset',     ing:['orange','grenadine']},
+    {name:'Tropical',   ing:['citron','orange','grenadine']},
+  ];
+
+  /* ---------- état du robot ---------- */
+  let joints = HOME.slice();
+  let gripper = 1;          // 1 ouvert · 0 fermé
+  let tilt = 0;             // inclinaison de la bouteille portée (rad, sens anti-horaire)
+  let state = 'IDLE';
+  let plan = [];            // bouteilles à verser
+  let planIdx = 0;
+  let orderName = '—';
+  let activeBottle = null;
+  let dets = [];            // détections YOLO {b, conf, t, alpha}
+  let drops = [];
+  let autoMode = false, autoTimer = 0;
+
+  /* ---------- cinématique ---------- */
+  function fk(a){
+    const pts=[{x:SHOULDER.x,y:SHOULDER.y}];
+    let ang=0,p=pts[0];
+    for(let i=0;i<3;i++){
+      ang+=a[i];
+      p={x:p.x+L[i]*Math.cos(ang),y:p.y+L[i]*Math.sin(ang)};
+      pts.push(p);
+    }
+    return pts;
+  }
+  function solveIK(target, seed, wristAngle){
+    const a=seed.slice();
+    const pass=(n)=>{
+      for(let it=0;it<n;it++){
+        for(let i=(wristAngle===undefined?2:1);i>=0;i--){
+          const pts=fk(a), end=pts[3], ji=pts[i];
+          const cur=Math.atan2(end.y-ji.y,end.x-ji.x);
+          const des=Math.atan2(target.y-ji.y,target.x-ji.x);
+          a[i]+=(des-cur)*0.9;
+        }
+        if(wristAngle!==undefined) a[2]=wristAngle-a[0]-a[1];
+        const e=fk(a)[3];
+        if(Math.hypot(e.x-target.x,e.y-target.y)<0.4) break;
+      }
+    };
+    if(wristAngle!==undefined) a[2]=wristAngle-a[0]-a[1];
+    pass(90);
+    return a;
+  }
+
+  /* ---------- machine à états ---------- */
+  let t=0, dur=1;
+  let fromJ=joints.slice(), toJ=joints.slice();
+  let fromG=1,toG=1, fromT=0,toT=0;
+  const ease=x=>x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+
+  function goTo(target, seconds, grip, tiltTo){
+    fromJ=joints.slice();
+    toJ = target ? solveIK(target, joints, Math.PI/2) : HOME.slice();
+    fromG=gripper; toG=(grip===undefined?gripper:grip);
+    fromT=tilt;    toT=(tiltTo===undefined?tilt:tiltTo);
+    t=0; dur=reduceMotion?0.001:seconds;
+  }
+  function wait(seconds){ fromJ=joints.slice(); toJ=joints.slice(); fromG=toG=gripper; fromT=toT=tilt; t=0; dur=reduceMotion?0.001:seconds; }
+
+  const graspY = b => tableY - b.h + GRAB;          // le goulot, pas le corps
+  const pourEnd = {x:glass.x+18, y:tableY-195};     // effecteur au-dessus du verre
+
+  const statusEl=document.getElementById('armStatus');
+  function say(msg){ statusEl.textContent=msg; }
+
+  function startOrder(cocktail){
+    if(state!=='IDLE') return false;
+    orderName=cocktail.name;
+    plan=cocktail.ing.map(byId);
+    planIdx=0;
+    glass.layers=[]; glass.straw=false;
+    dets=[];
+    state='SCAN'; wait(0.4+bottles.length*0.32);
+    say('PERCEPTION — inférence YOLOv8 sur le flux caméra…');
+    // détections échelonnées
+    bottles.forEach((b,i)=>{
+      setTimeout(()=>{
+        dets.push({b, conf:0.87+Math.random()*0.11, t:performance.now(), alpha:1});
+      }, reduceMotion?0:300+i*320);
+    });
+    updateButtons();
+    return true;
+  }
+  function startSingle(b){
+    if(state!=='IDLE') return;
+    orderName='Manuel — '+b.label.toLowerCase();
+    plan=[b]; planIdx=0;
+    glass.layers=[]; glass.straw=false;
+    dets=[{b, conf:0.90+Math.random()*0.09, t:performance.now(), alpha:1}];
+    state='PLAN'; wait(0.7);
+    say('PLANIFICATION — cible : '+b.label);
+    updateButtons();
+  }
+
+  function nextIngredient(){
+    if(planIdx>=plan.length){
+      state='RETOUR_HOME'; goTo(null,1.0,1,0);
+      return;
+    }
+    activeBottle=plan[planIdx];
+    state='APPROCHE';
+    say('ACTION '+(planIdx+1)+'/'+plan.length+' — saisie : '+activeBottle.label);
+    goTo({x:activeBottle.home, y:graspY(activeBottle)-60},1.1,1,0);
+  }
+
+  function step(dt){
+    t+=dt;
+    const k=ease(Math.min(1,t/dur));
+    for(let i=0;i<3;i++) joints[i]=fromJ[i]+(toJ[i]-fromJ[i])*k;
+    gripper=fromG+(toG-fromG)*k;
+    tilt=fromT+(toT-fromT)*k;
+
+    // bouteille portée = solidaire de la pince
+    const end=fk(joints)[3];
+    if(activeBottle && activeBottle.held){
+      activeBottle.gx=end.x; activeBottle.gy=end.y;
+    }
+
+    // versement
+    if(state==='POUR' && t>0.35 && t<dur-0.25){
+      const b=activeBottle;
+      const mx=end.x + 18*Math.sin(tilt);
+      const my=end.y - 18*Math.cos(tilt);
+      if(Math.random()<0.6) drops.push({x:mx+(Math.random()-.5)*3, y:my, vy:0.8+Math.random(), c:b.color});
+      const layer=glass.layers[glass.layers.length-1];
+      if(layer && layer.id===b.id) layer.a=Math.min(layer.max, layer.a+dt*0.32);
+    }
+    drops=drops.filter(d=>{
+      d.y+=d.vy*4.2; d.vy+=0.13;
+      return d.y < tableY-10;
+    });
+
+    if(t>=dur){
+      const b=activeBottle;
+      switch(state){
+        case 'SCAN':
+          state='PLAN'; wait(0.8);
+          say('PLANIFICATION — '+orderName+' : '+plan.map(x=>x.label.toLowerCase()).join(' + '));
+          break;
+        case 'PLAN':
+          nextIngredient();
+          break;
+        case 'APPROCHE':
+          state='DESCENTE'; goTo({x:b.home,y:graspY(b)},0.6,1,0); break;
+        case 'DESCENTE':
+          state='SAISIE'; wait(0.35); toG=0; fromG=gripper; break;
+        case 'SAISIE':
+          gripper=0; b.held=true; b.gx=fk(joints)[3].x; b.gy=fk(joints)[3].y;
+          state='LEVEE'; goTo({x:b.home,y:graspY(b)-80},0.7,0,0); break;
+        case 'LEVEE':
+          state='TRANSPORT'; goTo(pourEnd,1.25,0,0);
+          say('ACTION '+(planIdx+1)+'/'+plan.length+' — versement : '+b.label);
+          break;
+        case 'TRANSPORT':
+          glass.layers.push({id:b.id, c:b.color, a:0, max:0.9/Math.max(2,plan.length)});
+          state='POUR'; goTo(pourEnd,2.4,0,-2.05); break;
+        case 'POUR':
+          state='REDRESSE'; goTo(pourEnd,0.6,0,0); break;
+        case 'REDRESSE':
+          state='RETOUR'; goTo({x:b.home,y:graspY(b)-80},1.2,0,0);
+          say('ACTION '+(planIdx+1)+'/'+plan.length+' — repose : '+b.label);
+          break;
+        case 'RETOUR':
+          state='POSE'; goTo({x:b.home,y:graspY(b)},0.6,0,0); break;
+        case 'POSE':
+          b.held=false; b.x=b.home; b.y=tableY;
+          state='RELACHE'; wait(0.3); fromG=gripper; toG=1; break;
+        case 'RELACHE':
+          gripper=1;
+          state='RETRACT'; goTo({x:b.home,y:graspY(b)-60},0.5,1,0); break;
+        case 'RETRACT':
+          activeBottle=null; planIdx++;
+          nextIngredient(); break;
+        case 'RETOUR_HOME':
+          state='SERVI'; wait(1.4);
+          glass.straw=true;
+          dets.forEach(d=>d.alpha=0.999);
+          say('✓ '+orderName+' servi — pipeline terminé.');
+          break;
+        case 'SERVI':
+          state='IDLE';
+          updateButtons();
+          say('Système prêt.');
+          break;
+      }
+    }
+  }
+
+  /* ---------- dessin ---------- */
+  function bottlePath(w,h){
+    // origine = base de la bouteille, dessinée vers le haut (y négatif)
+    ctx.beginPath();
+    ctx.moveTo(-w/2,0); ctx.lineTo(-w/2,-h*0.62);
+    ctx.quadraticCurveTo(-w/2,-h*0.78,-6,-h*0.8);
+    ctx.lineTo(-6,-h); ctx.lineTo(6,-h); ctx.lineTo(6,-h*0.8);
+    ctx.quadraticCurveTo(w/2,-h*0.78,w/2,-h*0.62);
+    ctx.lineTo(w/2,0); ctx.closePath();
+  }
+  function drawBottle(b){
+    ctx.save();
+    if(b.held){
+      // la pince tient le goulot à GRAB px sous le sommet
+      ctx.translate(b.gx,b.gy);
+      ctx.rotate(tilt);
+      ctx.translate(0,b.h-GRAB);
+    }else{
+      ctx.translate(b.x,tableY);
+    }
+    ctx.fillStyle=b.color;
+    bottlePath(32,b.h); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.88)';
+    ctx.fillRect(-12,-b.h*0.52,24,17);
+    ctx.fillStyle=b.color;
+    ctx.font='8px "IBM Plex Mono"'; ctx.textAlign='center';
+    ctx.fillText(b.label.slice(0,7),0,-b.h*0.52+12);
+    ctx.textAlign='left';
+    ctx.restore();
+  }
+  function drawGlass(){
+    const {x,y,w,h}=glass;
+    let acc=0;
+    glass.layers.forEach(l=>{
+      const y0=y-6-acc*(h-12), fh=l.a*(h-12);
+      ctx.fillStyle=l.c; ctx.globalAlpha=0.62;
+      ctx.fillRect(x-w/2+5,y0-fh,w-10,fh);
+      ctx.globalAlpha=1;
+      acc+=l.a;
+    });
+    ctx.strokeStyle='#181C20'; ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(x-w/2,y-h); ctx.lineTo(x-w/2+6,y); ctx.lineTo(x+w/2-6,y); ctx.lineTo(x+w/2,y-h);
+    ctx.stroke();
+    if(glass.straw){
+      ctx.strokeStyle='#E8481C'; ctx.lineWidth=4;
+      ctx.beginPath(); ctx.moveTo(x+8,y-14); ctx.lineTo(x+22,y-h-26); ctx.stroke();
+    }
+    ctx.fillStyle='#5B6670'; ctx.font='10px "IBM Plex Mono"'; ctx.textAlign='center';
+    ctx.fillText('VERRE',x,tableY+22);
+    ctx.textAlign='left';
+  }
+  function drawArm(){
+    const pts=fk(joints);
+    // socle
+    ctx.fillStyle='#181C20';
+    ctx.fillRect(base.x-38,tableY-14,76,14);
+    ctx.fillRect(base.x-17,tableY-44,34,32);
+    ctx.fillStyle='#E8481C';
+    ctx.fillRect(base.x-17,tableY-44,34,5);
+    // segments
+    ctx.lineCap='round';
+    const widths=[17,13,9], cols=['#181C20','#2B3238','#5B6670'];
+    for(let i=0;i<3;i++){
+      ctx.strokeStyle=cols[i]; ctx.lineWidth=widths[i];
+      ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[i+1].x,pts[i+1].y); ctx.stroke();
+    }
+    // articulations
+    for(let i=0;i<3;i++){
+      ctx.fillStyle='#F1F3F4'; ctx.strokeStyle='#181C20'; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.arc(pts[i].x,pts[i].y,[11,9,7][i],0,7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#E8481C';
+      ctx.beginPath(); ctx.arc(pts[i].x,pts[i].y,2.5,0,7); ctx.fill();
+    }
+    // pince (l'effecteur pointe vers le bas : angle = π/2 hors versement)
+    const end=pts[3];
+    const a=joints[0]+joints[1]+joints[2];
+    const open=6+gripper*13;
+    ctx.save();
+    ctx.translate(end.x,end.y); ctx.rotate(a);
+    ctx.strokeStyle='#E8481C'; ctx.lineWidth=5; ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(-6,-open); ctx.lineTo(15,-open); ctx.lineTo(19,-open+5);
+    ctx.moveTo(-6,open);  ctx.lineTo(15,open);  ctx.lineTo(19,open-5);
+    ctx.moveTo(-6,-open); ctx.lineTo(-6,open);
+    ctx.stroke();
+    ctx.restore();
+  }
+  function drawDetections(){
+    const now=performance.now();
+    dets.forEach(d=>{
+      if(d.alpha<1) d.alpha=Math.max(0,d.alpha-0.02);
+      if(d.alpha<=0) return;
+      const b=d.b;
+      if(b.held) return;
+      const k=Math.min(1,(now-d.t)/280);
+      const pad=7+5*(1-k);
+      const x=b.home-16-pad, y=tableY-b.h-pad, w=32+pad*2, h=b.h+pad*2;
+      ctx.globalAlpha=k*d.alpha;
+      const hot=activeBottle===b || (state==='SCAN'||state==='PLAN');
+      ctx.strokeStyle= activeBottle===b ? '#E8481C' : '#25B36B';
+      ctx.lineWidth=2; ctx.setLineDash([6,4]);
+      ctx.strokeRect(x,y,w,h); ctx.setLineDash([]);
+      const label='bottle '+d.conf.toFixed(2);
+      ctx.font='11px "IBM Plex Mono"';
+      const tw=ctx.measureText(label).width+8;
+      ctx.fillStyle= activeBottle===b ? '#E8481C' : '#25B36B';
+      ctx.fillRect(x,y-16,tw,16);
+      ctx.fillStyle='#fff';
+      ctx.fillText(label,x+4,y-4);
+      ctx.globalAlpha=1;
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(24,28,32,.05)'; ctx.lineWidth=1;
+    for(let x=0;x<W;x+=28){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    ctx.strokeStyle='#181C20'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(30,tableY); ctx.lineTo(W-30,tableY); ctx.stroke();
+    ctx.fillStyle='#5B6670'; ctx.font='11px "IBM Plex Mono"';
+    ctx.fillText('PLAN DE TRAVAIL — z = 0', 34, tableY+36);
+    drawGlass();
+    // bouteilles posées d'abord, puis bras, puis bouteille portée au premier plan
+    bottles.filter(b=>!b.held).forEach(drawBottle);
+    drawArm();
+    bottles.filter(b=>b.held).forEach(drawBottle);
+    drops.forEach(d=>{ctx.fillStyle=d.c;ctx.fillRect(d.x-1.5,d.y,3,7);});
+    drawDetections();
+    ctx.font='10px "IBM Plex Mono"'; ctx.textAlign='center'; ctx.fillStyle='#5B6670';
+    bottles.forEach(b=>{ if(!b.held) ctx.fillText(b.label,b.home,tableY+22); });
+    ctx.textAlign='left';
+  }
+
+  /* ---------- interface ---------- */
+  const bar=document.getElementById('orderBar');
+  const btns=[];
+  cocktails.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='cocktail';
+    btn.innerHTML=c.name+' <span class="dots">'+c.ing.map(i=>'<span class="d" style="background:'+byId(i).color+'"></span>').join('')+'</span>';
+    btn.addEventListener('click',()=>startOrder(c));
+    bar.appendChild(btn); btns.push(btn);
+  });
+  function updateButtons(){ btns.forEach(b=>b.disabled=(state!=='IDLE')); }
+
+  function canvasPos(e){
+    const r=cv.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+  }
+  cv.addEventListener('click',e=>{
+    if(state!=='IDLE') return;
+    const p=canvasPos(e);
+    for(const b of bottles){
+      if(Math.abs(p.x-b.home)<28 && p.y>tableY-b.h-16 && p.y<tableY+6){ startSingle(b); return; }
+    }
+  });
+  cv.addEventListener('mousemove',e=>{
+    const p=canvasPos(e);
+    const hover=state==='IDLE' && bottles.some(b=>Math.abs(p.x-b.home)<28 && p.y>tableY-b.h-16 && p.y<tableY+6);
+    cv.style.cursor=hover?'pointer':'default';
+  });
+  const autoBtn=document.getElementById('arm-auto');
+  autoBtn.addEventListener('click',()=>{
+    autoMode=!autoMode;
+    autoBtn.textContent=autoMode?'Mode auto : ON':'Mode auto';
+    autoBtn.style.color=autoMode?'var(--accent)':'';
+  });
+
+  /* ---------- readout ---------- */
+  const readout=document.getElementById('armReadout');
+  function updateReadout(){
+    const deg=r=>((r*180/Math.PI+540)%360-180).toFixed(1).padStart(6,'\u00A0');
+    readout.innerHTML=
+      '<div>/xarm/state&nbsp;&nbsp;<span class="state">'+state+'</span></div>'+
+      '<div>commande&nbsp;&nbsp;&nbsp;&nbsp; <span class="val">'+orderName+'</span></div>'+
+      '<div>J1 <span class="val">'+deg(joints[0])+'°</span>&nbsp; J2 <span class="val">'+deg(joints[1])+'°</span></div>'+
+      '<div>J3 <span class="val">'+deg(joints[2])+'°</span>&nbsp; pince <span class="val">'+(gripper>0.5?'OUVERTE':'FERMÉE')+'</span></div>';
+  }
+
+  let last=performance.now();
+  function loop(now){
+    const dt=Math.min(0.05,(now-last)/1000); last=now;
+    if(state!=='IDLE') step(dt);
+    else if(autoMode){
+      autoTimer+=dt;
+      if(autoTimer>1.6){ autoTimer=0; startOrder(cocktails[Math.floor(Math.random()*cocktails.length)]); }
+    }
+    draw(); updateReadout();
+    requestAnimationFrame(loop);
+  }
+  updateButtons();
+  requestAnimationFrame(loop);
+})();
+
+/* ============================================================
+   SIM/02 — Recalage 3D/2D (illustration du pipeline du PFE)
+   Phase 1 : initialisation par réseau de neurones (~15 ms)
+   Phase 2 : raffinement itératif guidé par la similarité (NCC)
+   Échelle illustrative : 1 px = 1 mm
+============================================================ */
+(function(){
+  const cv=document.getElementById('regCanvas');
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const cx=W*0.34, cy=H*0.55;
+  const SEUIL_T=50, SEUIL_R=15;
+
+  let pose={x:150,y:-70,th:0.5};   // pose courante de la DRR (tx, ty en mm ; th en rad)
+  let phase='PERTURBÉ';            // PERTURBÉ | INIT | RAFFINEMENT | CONVERGÉ
+  let iter=0, initMs=null, hist=[];
+
+  // billes de la mire de calibration (présentes uniquement sur la radiographie fixe)
+  const beads=[[-58,-120,4],[-72,-60,3],[-54,-6,5],[-66,44,3],[64,-128,4],[76,-68,3],
+               [60,-16,4],[72,38,5],[-14,-142,3],[20,-98,4],[-32,74,3],[36,68,4],[6,-54,3],[48,-44,3]];
+
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function errT(){return Math.hypot(pose.x,pose.y);}
+  function errR(){return Math.abs(pose.th)*180/Math.PI;}
+  function ncc(){return Math.min(0.97, 0.05+0.9*Math.exp(-(errT()/90+errR()/30)));}
+
+  function randomPose(){
+    const a=Math.random()*6.283, d=rnd(140,215);
+    pose={x:Math.cos(a)*d, y:Math.sin(a)*d*0.55, th:rnd(0.25,0.6)*(Math.random()<0.5?-1:1)};
+    phase='PERTURBÉ'; iter=0; hist=[]; initMs=null;
+    document.getElementById('regBtn').textContent='Lancer le recalage';
+  }
+
+  /* ---------- anatomie stylisée de la cheville (vue frontale) ---------- */
+  function ankle(color,alpha){
+    ctx.globalAlpha=alpha;
+    ctx.strokeStyle=color; ctx.lineWidth=3; ctx.lineJoin='round';
+    // tibia
+    ctx.beginPath();
+    ctx.moveTo(-26,-150); ctx.lineTo(18,-150); ctx.lineTo(22,-50);
+    ctx.lineTo(30,-20); ctx.lineTo(22,-6); ctx.lineTo(-16,-6);
+    ctx.lineTo(-34,-16); ctx.lineTo(-29,-50); ctx.closePath(); ctx.stroke();
+    // fibula
+    ctx.beginPath();
+    ctx.moveTo(34,-150); ctx.lineTo(50,-150); ctx.lineTo(48,-28);
+    ctx.lineTo(42,-2); ctx.lineTo(34,-22); ctx.closePath(); ctx.stroke();
+    // talus (dôme)
+    ctx.beginPath(); ctx.ellipse(-2,14,36,17,0,Math.PI,0); ctx.lineTo(34,26); ctx.lineTo(-38,26); ctx.closePath(); ctx.stroke();
+    // calcanéus
+    ctx.beginPath();
+    ctx.moveTo(-40,32); ctx.quadraticCurveTo(-52,50,-34,60);
+    ctx.lineTo(28,60); ctx.quadraticCurveTo(46,52,36,34); ctx.closePath(); ctx.stroke();
+    ctx.globalAlpha=1;
+  }
+  function drawFixed(){
+    ctx.save(); ctx.translate(cx,cy);
+    ankle('rgba(217,226,232,.8)',1);
+    ctx.fillStyle='rgba(255,255,255,.92)';
+    beads.forEach(b=>{ctx.beginPath();ctx.arc(b[0],b[1],b[2],0,7);ctx.fill();});
+    ctx.restore();
+  }
+  function drawMoving(){
+    ctx.save(); ctx.translate(cx+pose.x,cy+pose.y); ctx.rotate(pose.th);
+    ankle('#E8481C',0.92);
+    ctx.restore();
+  }
+  function drawConvZone(){
+    ctx.save(); ctx.translate(cx,cy);
+    ctx.strokeStyle='rgba(124,252,154,.5)'; ctx.lineWidth=1.5; ctx.setLineDash([5,5]);
+    ctx.beginPath(); ctx.arc(0,0,SEUIL_T,0,7); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='rgba(124,252,154,.7)'; ctx.font='10px "IBM Plex Mono"';
+    ctx.fillText('zone de convergence — 50 mm', -SEUIL_T+6, SEUIL_T+16);
+    ctx.restore();
+  }
+
+  /* ---------- courbe de convergence ΔEuc / itération ---------- */
+  const chart={x0:690,x1:W-26,y0:44,y1:H-64};
+  function drawChart(){
+    const {x0,x1,y0,y1}=chart;
+    ctx.strokeStyle='rgba(255,255,255,.18)'; ctx.lineWidth=1;
+    ctx.strokeRect(x0,y0,x1-x0,y1-y0);
+    ctx.fillStyle='rgba(217,226,232,.75)'; ctx.font='11px "IBM Plex Mono"';
+    ctx.fillText('ΔEuc (mm) / itération',x0,y0-10);
+    if(hist.length<2) return;
+    const maxE=Math.max(60,hist[0]*1.05);
+    const sx=i=>x0+ (x1-x0)*i/Math.max(24,hist.length-1);
+    const sy=e=>y1-(y1-y0)*Math.min(1,e/maxE);
+    // seuil 50 mm
+    ctx.strokeStyle='rgba(124,252,154,.55)'; ctx.setLineDash([5,4]);
+    ctx.beginPath(); ctx.moveTo(x0,sy(SEUIL_T)); ctx.lineTo(x1,sy(SEUIL_T)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='rgba(124,252,154,.7)'; ctx.fillText('50',x0-22,sy(SEUIL_T)+4);
+    // saut d'initialisation réseau (itération 0 → 1)
+    ctx.strokeStyle='rgba(143,211,199,.6)'; ctx.setLineDash([2,3]);
+    ctx.beginPath(); ctx.moveTo(sx(1),y0); ctx.lineTo(sx(1),y1); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='rgba(143,211,199,.8)'; ctx.fillText('init réseau',sx(1)+4,y0+12);
+    // courbe
+    ctx.strokeStyle='#E8481C'; ctx.lineWidth=2;
+    ctx.beginPath();
+    hist.forEach((e,i)=>{ i?ctx.lineTo(sx(i),sy(e)):ctx.moveTo(sx(i),sy(e)); });
+    ctx.stroke();
+  }
+
+  const readout=document.getElementById('regReadout');
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0E1114'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,.05)';
+    for(let x=0;x<W;x+=28){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    ctx.fillStyle='rgba(255,255,255,.55)'; ctx.font='11px "IBM Plex Mono"';
+    ctx.fillText('RADIOGRAPHIE PEROPÉRATOIRE (fixe) + DRR (mobile)',26,26);
+    drawConvZone();
+    drawFixed();
+    drawMoving();
+    drawChart();
+    const ok=errT()<SEUIL_T && errR()<SEUIL_R;
+    readout.innerHTML=
+      '<div>phase&nbsp;&nbsp;&nbsp; <span class="state">'+phase+'</span></div>'+
+      '<div>itération <span class="val">'+String(iter).padStart(3,'0')+'</span>'+(initMs?'&nbsp; init <span class="val">'+initMs+'</span>':'')+'</div>'+
+      '<div>ΔEuc&nbsp;&nbsp;&nbsp;&nbsp; <span class="val">'+errT().toFixed(1)+' mm</span></div>'+
+      '<div>ΔRot&nbsp;&nbsp;&nbsp;&nbsp; <span class="val">'+errR().toFixed(1)+'°</span>&nbsp; NCC <span class="val">'+ncc().toFixed(2)+'</span></div>'+
+      '<div>seuil 50 mm / 15° <span class="'+(ok?'val':'state')+'">'+(ok?'✓ atteint':'✗')+'</span></div>';
+    requestAnimationFrame(draw);
+  }
+
+  /* ---------- pipeline ---------- */
+  function stepOpt(){
+    if(phase!=='RAFFINEMENT') return;
+    iter++;
+    const k=0.10, decay=Math.max(0.04,1-iter/55);
+    pose.x+=(0-pose.x)*k+rnd(-1.5,1.5)*decay;
+    pose.y+=(0-pose.y)*k+rnd(-1.5,1.5)*decay;
+    pose.th+=(0-pose.th)*k+rnd(-0.012,0.012)*decay;
+    hist.push(errT());
+    if((errT()<1.8 && errR()<0.6) || iter>220){
+      phase='CONVERGÉ';
+      document.getElementById('regBtn').textContent='Relancer';
+      return;
+    }
+    setTimeout(stepOpt, reduceMotion?0:45);
+  }
+  document.getElementById('regBtn').addEventListener('click',function(){
+    if(phase==='INIT'||phase==='RAFFINEMENT') return;
+    if(phase==='CONVERGÉ'||errT()<5) randomPose();
+    phase='INIT'; iter=0; hist=[errT()];
+    setTimeout(()=>{
+      // le réseau prédit une pose dans la zone de convergence du recalage local
+      const a=Math.random()*6.283, d=rnd(16,38);
+      pose={x:Math.cos(a)*d, y:Math.sin(a)*d, th:rnd(-0.14,0.14)};
+      initMs='0,0'+(12+Math.floor(Math.random()*5))+' s';
+      hist.push(errT());
+      phase='RAFFINEMENT';
+      stepOpt();
+    }, reduceMotion?0:650);
+  });
+  document.getElementById('regReset').addEventListener('click',()=>{ if(phase!=='INIT') randomPose(); });
+
+  randomPose();
+  requestAnimationFrame(draw);
+})();
+
+/* =====================================================
+   WEB/01 — Navigation de la maquette du site clinique
+===================================================== */
+(function(){
+  const root=document.getElementById('miniSite');
+  if(!root) return;
+  const urls={accueil:'/', traitements:'/nos-traitements/', centres:'/nos-centres/', rdv:'/prise-de-rendez-vous-en-ligne/'};
+  const urlEl=document.getElementById('miniUrl');
+  root.querySelectorAll('.mini-nav button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const page=btn.dataset.page;
+      root.querySelectorAll('.mini-nav button').forEach(b=>b.classList.toggle('on',b===btn));
+      root.querySelectorAll('.mini-page').forEach(p=>p.classList.toggle('on',p.dataset.page===page));
+      urlEl.textContent=urls[page]==='/'?'':urls[page];
+    });
+  });
+})();
+</script>
+</body>
+</html>
